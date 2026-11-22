@@ -338,7 +338,7 @@ compile and upload. The header of the `.ino` contains the full technical documen
 
 ## Testing for lost steps
 
-Move the axis against a fixed stop or gauge block and zero it. Then crank the axis quickly more
+Move the axis against a fixed stop or a dial indicator and zero it. Then crank the axis quickly more
 than 200 mm away (this triggers a counter overflow at 150 mm) and back to the same stop. The
 display must show 0.00 again.
 

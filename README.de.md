@@ -338,7 +338,7 @@ kompilieren und hochladen. Der Kopf der `.ino` enthält die vollständige techni
 
 ## Test auf Schrittverluste
 
-Achse gegen einen festen Anschlag oder ein Endmaß fahren und nullen. Dann die Achse schnell mehr als
+Achse gegen einen festen Anschlag oder eine Messuhr fahren und nullen. Dann die Achse schnell mehr als
 200 mm wegkurbeln (dabei läuft der Zähler bei 150 mm über) und zurück an denselben Anschlag. Die
 Anzeige muss wieder 0,00 zeigen.
 
