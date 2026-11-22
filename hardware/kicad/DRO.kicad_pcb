@@ -2172,7 +2172,7 @@
 				)
 			)
 		)
-		(property "Value" "DC-005-5A-2.0"
+		(property "Value" "DC-005 5.5x2.1mm"
 			(at -6.2 -5.5 180)
 			(layer "F.Fab")
 			(uuid "65a5933a-0702-450c-a80e-98caa97097fc")

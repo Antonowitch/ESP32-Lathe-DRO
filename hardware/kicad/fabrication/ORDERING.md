@@ -36,11 +36,11 @@ and "Both sides" (to also have the JST sockets soldered) costs about four times 
 | Parts | Part | LCSC no. |
 |---|---|---|
 | J1, J2, J3, J5 | JST B5B-XH-A(LF)(SN), 5 pins | C157991 |
-| J4 | XKB DC-005-5A-2.0 barrel jack | C381116 |
+| J4 | DC-005 barrel jack for 5.5 × 2.1 mm plugs (e.g. XKB DC-005-5A-2.0) | C381116 |
 | J6, J7 | TE 282837-3 screw terminal, 3 pins, 5.08 mm | C589616 |
 | J8, J9 | TE 282837-4 screw terminal, 4 pins, 5.08 mm | C5172818 |
 | J10 | TE 282837-2 screw terminal, 2 pins, 5.08 mm | C592976 |
-| U3 | ESP32 DevKit V1, 30 pins (female headers recommended) | – |
+| U3 | ESP32 DevKit V1, **30 pins only** – the 36/38-pin boards do not fit (female headers 1 × 15 recommended) | – |
 
 H1–H8 are mounting holes only.
 

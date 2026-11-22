@@ -4854,7 +4854,7 @@
 				)
 			)
 		)
-		(property "Value" "DC-005-5A-2.0"
+		(property "Value" "DC-005 5.5x2.1mm"
 			(at 297.18 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)

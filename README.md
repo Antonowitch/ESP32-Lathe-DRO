@@ -90,14 +90,41 @@ Firmware version: **v1.0**
   SMD parts on the bottom side (U1, U2, R1–R8, C1, C2); everything else is through-hole and easy to
   solder by hand. Details and part numbers: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 - **ESP32 DevKit V1, 30 pins** (ESP32-WROOM-32). The antenna points outward over the board edge.
+  ⚠️ The DevKit V1 exists with 30, 36 and 38 pins. The PCB fits **only the 30-pin version**
+  (15 pins per side, 25.4 mm row spacing) – on the 36- and 38-pin boards the GPIOs are in other
+  positions. Count the pins before you buy.
 - **Linear scales** with 5 V TTL quadrature output (A/B), e.g. glass scales or magnetic tape
   readers, up to four.
 - **5 V power supply** with a **5.5 × 2.1 mm barrel plug, center positive** (≥ 2 A recommended) and an **on/off switch** for the case.
-  I use a Mean Well GST18A05-P1J (5 V, 3 A). A 5.5 × 2.5 mm plug is too loose on the jack (2.0 mm center pin).
+  I use a Mean Well GST18A05-P1J (5 V, 3 A). The PCB has a DC-005 barrel jack for 5.5 × 2.1 mm plugs; 5.5 × 2.5 mm plugs are too loose on it.
 - **Sub-D 9 (DB9) panel connectors** for the scales, cables to the JST-XH sockets on the PCB.
 - **Case:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) and [`case/Deckel.stl`](case/Deckel.stl)
   (also as 3MF); the editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   How the case is built and printed: [video](https://www.youtube.com/watch?v=JSoUT4cyio0).
+
+#### Parts list
+
+| Part | Qty | Type / value | LCSC |
+|---|---|---|---|
+| PCB | 1 | KiCad Gerber, 130 × 80 mm, 2 layers | – |
+| R1–R8 | 8 | 10 kΩ 1 % 0805 (assembled by JLCPCB) | C17414 |
+| C1, C2 | 2 | 100 nF X7R 0805 (assembled by JLCPCB) | C49678 |
+| U1, U2 | 2 | SN74LVC14ADR, SOIC-14 (assembled by JLCPCB) | C133541 |
+| U3 | 1 | ESP32 DevKit V1, **30 pins** (ESP32-WROOM-32) | – |
+| – | 2 | Female header 1 × 15, 2.54 mm pitch (for U3, recommended) | – |
+| J1, J2, J3, J5 | 4 | JST B5B-XH-A, 5 pins | C157991 |
+| – | up to 4 | JST-XH housing XHP-5 + crimp contacts SXH-001T-P0.6 (cable to the Sub-D connector) | – |
+| J4 | 1 | DC-005 barrel jack for 5.5 × 2.1 mm plugs (e.g. XKB DC-005-5A-2.0) | C381116 |
+| J6, J7 | 2 | Screw terminal, 3 pins, 5.08 mm (TE 282837-3) | C589616 |
+| J8, J9 | 2 | Screw terminal, 4 pins, 5.08 mm (TE 282837-4) | C5172818 |
+| J10 | 1 | Screw terminal, 2 pins, 5.08 mm (TE 282837-2) | C592976 |
+| – | 1 | On/off switch for the case (at J10; without a switch fit a wire bridge) | – |
+| – | up to 4 | Sub-D 9 (DB9) panel connector for the scales | – |
+| – | 1 | Power supply 5 V, ≥ 2 A, 5.5 × 2.1 mm barrel plug, center positive (e.g. Mean Well GST18A05-P1J) | – |
+| – | 1 | 3D-printed case and lid ([`case/`](case/)) | – |
+
+JLCPCB assembles R, C and U1/U2 on the bottom side; you solder everything else yourself.
+Ordering at JLCPCB and upload hints: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 
 ![Case open with PCB and connectors](images/dro_case_open.jpg)
 

@@ -90,13 +90,40 @@ Firmware-Version: **v1.0**
   SMD-Teile auf der Unterseite bestücken (U1, U2, R1–R8, C1, C2); alles andere ist bedrahtet und
   leicht von Hand zu löten. Details und Teilenummern: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 - **ESP32 DevKit V1, 30 Pins** (ESP32-WROOM-32). Die Antenne zeigt nach außen über die Platinenkante.
+  ⚠️ Das DevKit V1 gibt es mit 30, 36 und 38 Pins. Die Platine passt **nur zur 30-Pin-Version**
+  (15 Pins pro Seite, Reihenabstand 25,4 mm) – bei den 36- und 38-Pin-Boards liegen die GPIOs an
+  anderen Stellen. Vor dem Kauf die Pins zählen.
 - **Maßstäbe** mit 5-V-TTL-Ausgang (A/B), z. B. Glasmaßstäbe oder Magnetband-Leseköpfe, bis zu vier.
 - **5-V-Netzteil** mit Hohlstecker **5,5 × 2,1 mm, Mitte Plus** (≥ 2 A empfohlen) und ein **Ein/Aus-Schalter** fürs Gehäuse.
-  Ich verwende ein Mean Well GST18A05-P1J (5 V, 3 A). Ein Stecker mit 5,5 × 2,5 mm sitzt auf der Buchse (Mittelstift 2,0 mm) zu locker.
+  Ich verwende ein Mean Well GST18A05-P1J (5 V, 3 A). Auf der Platine sitzt eine Hohlbuchse DC-005 für Stecker 5,5 × 2,1 mm; Stecker mit 5,5 × 2,5 mm sitzen darauf zu locker.
 - **Sub-D-9-Einbaubuchsen** für die Maßstäbe, Kabel zu den JST-XH-Buchsen auf der Platine.
 - **Gehäuse:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) und [`case/Deckel.stl`](case/Deckel.stl)
   (auch als 3MF); die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   Wie das Gehäuse gebaut und gedruckt wird: [Video](https://www.youtube.com/watch?v=JSoUT4cyio0).
+
+#### Bauteilliste
+
+| Bauteil | Anzahl | Typ / Wert | LCSC |
+|---|---|---|---|
+| Platine | 1 | KiCad-Gerber, 130 × 80 mm, 2 Lagen | – |
+| R1–R8 | 8 | 10 kΩ 1 % 0805 (bestückt JLCPCB) | C17414 |
+| C1, C2 | 2 | 100 nF X7R 0805 (bestückt JLCPCB) | C49678 |
+| U1, U2 | 2 | SN74LVC14ADR, SOIC-14 (bestückt JLCPCB) | C133541 |
+| U3 | 1 | ESP32 DevKit V1, **30 Pins** (ESP32-WROOM-32) | – |
+| – | 2 | Buchsenleiste 1 × 15, Raster 2,54 mm (für U3, empfohlen) | – |
+| J1, J2, J3, J5 | 4 | JST B5B-XH-A, 5-polig | C157991 |
+| – | bis 4 | JST-XH-Gehäuse XHP-5 + Crimpkontakte SXH-001T-P0.6 (Kabel zur Sub-D-Buchse) | – |
+| J4 | 1 | Hohlbuchse DC-005 für Stecker 5,5 × 2,1 mm (z. B. XKB DC-005-5A-2.0) | C381116 |
+| J6, J7 | 2 | Schraubklemme 3-polig, 5,08 mm (TE 282837-3) | C589616 |
+| J8, J9 | 2 | Schraubklemme 4-polig, 5,08 mm (TE 282837-4) | C5172818 |
+| J10 | 1 | Schraubklemme 2-polig, 5,08 mm (TE 282837-2) | C592976 |
+| – | 1 | Ein/Aus-Schalter fürs Gehäuse (an J10; ohne Schalter eine Drahtbrücke) | – |
+| – | bis 4 | Sub-D-9-Einbaubuchse für die Maßstäbe | – |
+| – | 1 | Netzteil 5 V, ≥ 2 A, Hohlstecker 5,5 × 2,1 mm, Mitte Plus (z. B. Mean Well GST18A05-P1J) | – |
+| – | 1 | Gehäuse und Deckel aus dem 3D-Drucker ([`case/`](case/)) | – |
+
+R, C und U1/U2 bestückt JLCPCB auf der Unterseite, alles andere lötest du selbst.
+Bestellung bei JLCPCB und Hinweise zum Upload: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 
 ![Gehäuse offen mit Platine und Steckern](images/dro_case_open.jpg)
 
