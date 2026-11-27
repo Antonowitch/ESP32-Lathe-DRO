@@ -74,7 +74,7 @@ Firmware-Version: **v1.0**
 | [`hardware/kicad/`](hardware/kicad/) | **Empfohlene Platine** – KiCad-10-Projekt und [Schaltplan als PDF](hardware/kicad/DRO_schematic.pdf) |
 | [`hardware/kicad/fabrication/`](hardware/kicad/fabrication/) | Gerber, Stückliste und Bestückungsliste für JLCPCB, [Bestellhinweise](hardware/kicad/fabrication/ORDERING.md) |
 | [`hardware/fusion-legacy/`](hardware/fusion-legacy/) | Erste Platinenversion aus Fusion – **ohne Pull-up-Widerstände und ohne Klemme für den Ein/Aus-Schalter**, siehe [README](hardware/fusion-legacy/README.md) |
-| [`case/`](case/) | Gehäuse: Fusion-Konstruktion [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (Gehäuse, Deckel, Alublech, Platinenmodell, CAM-Einrichtung) und 3D-Druckdateien (STL und 3MF) |
+| [`case/`](case/) | Gehäuse: Fusion-Konstruktion [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (Gehäuse, Deckel, Alublech, Platinenmodell, CAM-Einrichtung), 3D-Druckdateien (STL und 3MF) und das Alublech für die Sub-D-Buchsen (DXF, STEP, STL) |
 | [`docs/diagram/`](docs/diagram/) | Systemdiagramm (Excalidraw-Quelle und SVG) |
 | [`images/`](images/) | Fotos und Ansichten |
 
@@ -100,6 +100,9 @@ Firmware-Version: **v1.0**
 - **Gehäuse:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) und [`case/Deckel.stl`](case/Deckel.stl)
   (auch als 3MF); die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   Wie das Gehäuse gebaut und gedruckt wird: [Video](https://www.youtube.com/watch?v=JSoUT4cyio0).
+- **Alublech** als Halter für die Sub-D-Buchsen, laut Modell 135,6 × 14,8 × 2,45 mm:
+  [`case/Alublech.dxf`](case/Alublech.dxf) als 2D-Kontur zum Zuschneiden (Ansicht von außen), dazu [`Alublech.step`](case/Alublech.step) und
+  [`Alublech.stl`](case/Alublech.stl).
 
 #### Bauteilliste
 
@@ -121,6 +124,7 @@ Firmware-Version: **v1.0**
 | – | bis 4 | Sub-D-9-Einbaubuchse für die Maßstäbe | – |
 | – | 1 | Netzteil 5 V, ≥ 2 A, Hohlstecker 5,5 × 2,1 mm, Mitte Plus (z. B. Mean Well GST18A05-P1J) | – |
 | – | 1 | Gehäuse und Deckel aus dem 3D-Drucker ([`case/`](case/)) | – |
+| – | 1 | Alublech als Halter für die Sub-D-Buchsen, 135,6 × 14,8 × 2,45 mm ([`case/Alublech.dxf`](case/Alublech.dxf)) | – |
 
 R, C und U1/U2 bestückt JLCPCB auf der Unterseite, alles andere lötest du selbst.
 Bestellung bei JLCPCB und Hinweise zum Upload: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).

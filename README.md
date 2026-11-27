@@ -74,7 +74,7 @@ Firmware version: **v1.0**
 | [`hardware/kicad/`](hardware/kicad/) | **Recommended PCB** – KiCad 10 project and [schematic as PDF](hardware/kicad/DRO_schematic.pdf) |
 | [`hardware/kicad/fabrication/`](hardware/kicad/fabrication/) | Gerber, BOM and pick-and-place files for JLCPCB, [ordering notes](hardware/kicad/fabrication/ORDERING.md) |
 | [`hardware/fusion-legacy/`](hardware/fusion-legacy/) | First PCB version from Fusion – **without pull-up resistors and without the on/off switch terminal**, see its [README](hardware/fusion-legacy/README.md) |
-| [`case/`](case/) | Case: Fusion design [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (housing, lid, aluminium plate, PCB model, CAM setup) and 3D-print files (STL and 3MF) |
+| [`case/`](case/) | Case: Fusion design [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (housing, lid, aluminium plate, PCB model, CAM setup), 3D-print files (STL and 3MF) and the aluminium plate for the Sub-D connectors (DXF, STEP, STL) |
 | [`docs/diagram/`](docs/diagram/) | System diagram (Excalidraw source and SVG) |
 | [`images/`](images/) | Photos and renderings |
 
@@ -101,6 +101,9 @@ Firmware version: **v1.0**
 - **Case:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) and [`case/Deckel.stl`](case/Deckel.stl)
   (also as 3MF); the editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   How the case is built and printed: [video](https://www.youtube.com/watch?v=JSoUT4cyio0).
+- **Aluminium plate** that holds the Sub-D connectors, 135.6 × 14.8 × 2.45 mm in the model:
+  [`case/Alublech.dxf`](case/Alublech.dxf) as a 2D outline for cutting (seen from outside), plus [`Alublech.step`](case/Alublech.step) and
+  [`Alublech.stl`](case/Alublech.stl).
 
 #### Parts list
 
@@ -122,6 +125,7 @@ Firmware version: **v1.0**
 | – | up to 4 | Sub-D 9 (DB9) panel connector for the scales | – |
 | – | 1 | Power supply 5 V, ≥ 2 A, 5.5 × 2.1 mm barrel plug, center positive (e.g. Mean Well GST18A05-P1J) | – |
 | – | 1 | 3D-printed case and lid ([`case/`](case/)) | – |
+| – | 1 | Aluminium plate holding the Sub-D connectors, 135.6 × 14.8 × 2.45 mm ([`case/Alublech.dxf`](case/Alublech.dxf)) | – |
 
 JLCPCB assembles R, C and U1/U2 on the bottom side; you solder everything else yourself.
 Ordering at JLCPCB and upload hints: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).

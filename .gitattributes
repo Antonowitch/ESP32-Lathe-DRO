@@ -3,3 +3,5 @@
 *.stl binary
 *.3mf binary
 *.zip binary
+*.dxf -text
+*.step -text
