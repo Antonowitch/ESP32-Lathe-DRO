@@ -25,6 +25,7 @@ Firmware-Version: **v1.0**
 - [Was liegt in diesem Repository](#was-liegt-in-diesem-repository)
 - [Hardware](#hardware)
 - [Verdrahtung](#verdrahtung)
+- [Was kann ich anschließen?](#was-kann-ich-anschließen)
 - [Firmware flashen (ohne Arduino IDE)](#firmware-flashen-ohne-arduino-ide)
 - [Erster Start](#erster-start)
 - [Bedienung](#bedienung)
@@ -204,6 +205,111 @@ gespiegelt – bei den meisten Buchsen stehen sie neben den Lötkelchen eingepr�
 | J8 | +3,3 V, GND, GPIO 21, GPIO 22 |
 | J9 | +5 V, +3,3 V, GND, GND |
 | J10 | Ein/Aus-Schalter (zwischen Hohlbuchse und +5 V) |
+
+---
+
+## Was kann ich anschließen?
+
+An jede Achse passt ein Maßstab oder Drehgeber mit zwei um 90° versetzten Rechtecksignalen A und B,
+versorgt mit 5 V.
+
+- Hinter jeder Buchse sitzt ein Schmitt-Trigger SN74LVC14A an 3,3 V. Er erkennt High spätestens ab
+  2,0 V und Low frühestens unter 0,6 V und verträgt am Eingang bis 5,5 V
+  ([TI-Datenblatt](https://www.ti.com/lit/ds/symlink/sn74lvc14a.pdf), Abschnitte 6.3 und 6.7).
+- Die Platine versorgt den Geber mit **5 V** (Sub-D-Pin 7). Geber, die mindestens 8 V brauchen,
+  laufen daran nicht.
+- **Platine V1** (erste Version aus Fusion, [`hardware/fusion-legacy/`](hardware/fusion-legacy/))
+  hat keine Pull-up-Widerstände. **Platine V2** (KiCad, [`hardware/kicad/`](hardware/kicad/)) hat
+  10 kΩ nach +5 V an jeder A/B-Leitung (R1–R8).
+- Ausgewertet werden nur A und B. Ein **Referenz- oder Nullimpuls** (Z, R, Referenzmarke auf dem
+  Glasmaßstab) wird nicht genutzt: Diese Ader nicht anschließen und ihr Ende isolieren, den Nullpunkt setzt man an der Anzeige von Hand.
+
+### Welcher Ausgang geht?
+
+| Ausgang des Gebers | ohne Pull-up (Platine V1) | mit Pull-up 10 kΩ (Platine V2) | Lösung, wenn es nicht geht |
+|---|---|---|---|
+| TTL / Push-Pull, 5 V (z. B. Glasmaßstab, Magnetbandleser) | ✅ | ✅ | – |
+| NPN, offener Kollektor (an 5 V betrieben) | ❌ das High fehlt, zählt unzuverlässig | ✅ | V1: je 10 kΩ im Sub-D-Stecker von Pin 6 und Pin 8 nach Pin 7 (+5 V), siehe [Pull-ups für Platine V1](#pull-ups-für-platine-v1) |
+| Leitungstreiber 5 V / RS422 (A+, A−, B+, B−) | ✅ nur A+ und B+ | ✅ nur A+ und B+ | bei langen Kabeln oder Störungen: Differenzempfänger AM26C32 mit 120 Ω, siehe [RS422](#rs422-a-a-b-b) |
+| PNP-Ausgang (an 5 V betrieben) | ❌ das Low fehlt | ❌ der Pull-up hält den Eingang dauerhaft auf High | V1: je 10 kΩ von Pin 6 und Pin 8 nach Pin 2 (GND). V2: einen Geber mit NPN- oder TTL-Ausgang nehmen |
+| HTL bzw. alles, was 8–24 V braucht (Spannungsausgang, Push-Pull, Leitungstreiber) | ❌ | ❌ | einen Geber mit 5-V-TTL- oder NPN-Ausgang nehmen. Mit 8–24 V betrieben **zerstört** der Ausgang U1/U2 |
+| Sinus 1 Vss (analog) | ❌ | ❌ | eine Interpolationselektronik mit TTL-Ausgang davorschalten |
+
+![TTL/Push-Pull-Ausgang an der DRO-Platine](images/input_push_pull_de.svg)
+
+### Getestete und geprüfte Geräte
+
+| Gerät | Ausgang | V1 | V2 | Stand |
+|---|---|---|---|---|
+| [SINO KA35 Glasmaßstab, 5 µm](https://de.aliexpress.com/item/1005008273962334.html) | TTL 5 V, Sub-D 9 | ✅ | ✅ | an beiden Platinen getestet |
+| [HYMSEANN MSR5000 Magnetbandleser, 5 µm](https://de.aliexpress.com/item/1005002970111637.html) | TTL 5 V, Sub-D 9 (Pin 9 = R, nicht genutzt) | ✅ | ✅ | an beiden Platinen getestet |
+| [Fictory Drehgeber 600 PPR](https://www.amazon.de/dp/B08H185VTT) (Typenschild: E38S6G5-600B-G24N) | NPN, offener Kollektor, 5–24 V | ⚠️ | ✅ | an V2 getestet (480 Impulse/mm, Spindel 5 mm); V1 laut Datenblatt nur mit Pull-ups |
+| [Cloweit ZSP3806](https://de.aliexpress.com/item/1005001779290691.html), Variante „NPN-Kollektor“ (Kennbuchstabe C) | NPN, offener Kollektor | ⚠️ | ✅ | laut Datenblatt |
+| Cloweit ZSP3806, Variante „5V DIRVE“ (Kennbuchstabe L) | Leitungstreiber 5 V, 8 Adern | ✅ | ✅ | laut Datenblatt |
+| Cloweit ZSP3806, Varianten „8-24V …“ (Kennbuchstaben E, F, T) | Ausgang bis zur Versorgungsspannung | ❌ | ❌ | nicht geeignet |
+
+Glasmaßstab und Magnetbandleser haben dieselbe Sub-D-Belegung wie die DRO (siehe
+[Verdrahtung](#verdrahtung)) und lassen sich direkt einstecken. Bei anderen Geräten vorher die
+Belegung im Datenblatt prüfen.
+
+### Drehgeber anschließen
+
+<p align="center">
+  <img src="images/rotary_encoder_600ppr.jpg" alt="Getesteter Drehgeber 600 PPR, Typ E38S6G5-600B-G24N, NPN, 5–24 V" width="35%">
+</p>
+
+Drehgeber haben meist offene Adern. Für die Buchse der DRO braucht man einen Sub-D-9-Stecker:
+
+| Ader (Fictory, Cloweit) | Signal | Sub-D-Pin |
+|---|---|---|
+| rot | +5 V | 7 |
+| schwarz | GND | 2 |
+| grün | A | 6 |
+| weiß | B | 8 |
+| Schirm, falls vorhanden | Schirm | 4 |
+| gelb (Z), bei 8 Adern auch braun, grau, orange (A−, B−, Z−) | nicht genutzt | nicht anschließen, Ende isolieren |
+
+In den Einstellungen (**⚙** 0,8 s halten) unter „Linear Scale Resolutions“ die Achse auf
+**Custom…** stellen, die Impulse pro mm eintragen und mit **SAVE RESOLUTIONS** speichern:
+
+**Impulse/mm = 4 × PPR ÷ Spindelsteigung in mm**
+
+Beispiel aus dem Test: 600 PPR an einer Spindel mit 5 mm Steigung ergibt 4 × 600 ÷ 5 = 480. Eine
+Umdrehung zeigt dann 5 mm an. Anders als ein Maßstab am Schlitten misst ein Drehgeber an der Spindel deren Umkehrspiel nicht mit.
+
+### Pull-ups für Platine V1
+
+![NPN-Ausgang mit offenem Kollektor an der DRO-Platine](images/input_open_collector_de.svg)
+
+Ein offener Kollektor zieht die Leitung nur nach GND. Das High liefert ein Widerstand nach +5 V. Auf
+Platine V2 sitzen diese Widerstände schon (R1–R8). Für Platine V1 je einen Widerstand 10 kΩ im
+Sub-D-Stecker von Pin 6 (A) und von Pin 8 (B) nach Pin 7 (+5 V) löten.
+
+### RS422: A+, A−, B+, B−
+
+Auf A− läuft dasselbe Signal wie auf A+, nur umgedreht. Ein RS422-Empfänger wertet die Differenz
+A+ minus A− aus. Eine Störung, die in das verdrillte Aderpaar einkoppelt, trifft beide Adern gleich
+und fällt beim Abziehen heraus, ebenso ein Masseversatz zwischen Geber und Anzeige. Deshalb
+vertragen RS422-Geber lange Kabel, auch neben Motoren und Frequenzumrichtern.
+
+Die DRO-Platine hat keinen Differenzempfänger. Es gibt zwei Wege:
+
+1. **Einfach:** A+ an Sub-D-Pin 6, B+ an Pin 8. A− und B− bleiben unbeschaltet: nirgends anschließen,
+   auch **nicht an GND** (das schließt einen Treiberausgang kurz), und die Aderenden isolieren,
+   damit sie nichts berühren. Ein typischer 5-V-Leitungstreiber liefert auch unter Last
+   mindestens 2,5 V High und höchstens 0,5 V Low (AM26LS31,
+   [TI-Datenblatt](https://www.ti.com/lit/ds/symlink/am26ls31.pdf), Abschnitt 5.5). Das reicht für
+   die Schwellen des 74LVC14. Die Störfestigkeit von RS422 geht dabei verloren, das passt also nur
+   für kurze Kabel, die nicht neben Motoren oder Frequenzumrichtern verlegt sind.
+2. **Sauber:** Ein Differenzempfänger wie der AM26C32 (vier Kanäle, 5 V,
+   [TI-Datenblatt](https://www.ti.com/lit/ds/symlink/am26c32.pdf)) mit je 120 Ω zwischen A+ und A−
+   bzw. B+ und B−, zum Beispiel als kleine Adapterplatine zwischen Geber und Sub-D-Buchse.
+
+Beide Wege laufen auf Platine V1 und V2: Leitungstreiber und Empfänger ziehen die Leitung selbst
+auf High und Low, die Pull-ups von V2 stören dabei nicht. Getestet sind beide Wege an der DRO noch
+nicht.
+
+![RS422-Geber an der DRO-Platine: einfach und mit Differenzempfänger](images/input_rs422_de.svg)
 
 ---
 

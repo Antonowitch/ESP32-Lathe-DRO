@@ -25,6 +25,7 @@ Firmware version: **v1.0**
 - [What's in this repository](#whats-in-this-repository)
 - [Hardware](#hardware)
 - [Wiring](#wiring)
+- [What can I connect?](#what-can-i-connect)
 - [Flashing the firmware (no Arduino IDE needed)](#flashing-the-firmware-no-arduino-ide-needed)
 - [First start](#first-start)
 - [Operation](#operation)
@@ -205,6 +206,109 @@ side – most sockets have them embossed next to the solder cups.
 | J8 | +3.3 V, GND, GPIO 21, GPIO 22 |
 | J9 | +5 V, +3.3 V, GND, GND |
 | J10 | on/off switch (between barrel jack and +5 V) |
+
+---
+
+## What can I connect?
+
+Each axis takes a scale or encoder with two square-wave signals A and B shifted by 90°, powered from
+5 V.
+
+- Behind every socket sits an SN74LVC14A Schmitt trigger at 3.3 V. It detects high at 2.0 V at the
+  latest and low below 0.6 V at the earliest, and its inputs tolerate up to 5.5 V
+  ([TI datasheet](https://www.ti.com/lit/ds/symlink/sn74lvc14a.pdf), sections 6.3 and 6.7).
+- The board powers the encoder with **5 V** (Sub-D pin 7). Encoders that need at least 8 V will not
+  run on it.
+- **Board V1** (first version from Fusion, [`hardware/fusion-legacy/`](hardware/fusion-legacy/)) has
+  no pull-up resistors. **Board V2** (KiCad, [`hardware/kicad/`](hardware/kicad/)) has 10 kΩ to +5 V
+  on every A/B line (R1–R8).
+- Only A and B are used. A **reference or index pulse** (Z, R, reference mark on a glass scale) is
+  ignored: leave that wire unconnected, insulate its end and set the zero point on the display by hand.
+
+### Which output works?
+
+| Encoder output | without pull-up (board V1) | with 10 kΩ pull-up (board V2) | Fix if it does not work |
+|---|---|---|---|
+| TTL / push-pull, 5 V (e.g. glass scale, magnetic tape reader) | ✅ | ✅ | – |
+| NPN open collector (powered from 5 V) | ❌ no high level, counts unreliably | ✅ | V1: 10 kΩ inside the Sub-D plug from pin 6 and from pin 8 to pin 7 (+5 V), see [Pull-ups for board V1](#pull-ups-for-board-v1) |
+| 5 V line driver / RS422 (A+, A−, B+, B−) | ✅ A+ and B+ only | ✅ A+ and B+ only | for long cables or noise: AM26C32 differential receiver with 120 Ω, see [RS422](#rs422-a-a-b-b) |
+| PNP output (powered from 5 V) | ❌ no low level | ❌ the pull-up keeps the input high all the time | V1: 10 kΩ from pin 6 and from pin 8 to pin 2 (GND). V2: use an encoder with NPN or TTL output |
+| HTL or anything that needs 8–24 V (voltage output, push-pull, line driver) | ❌ | ❌ | use an encoder with 5 V TTL or NPN output. Powered from 8–24 V the output **destroys** U1/U2 |
+| 1 Vpp sine (analogue) | ❌ | ❌ | put an interpolation unit with TTL output in front |
+
+![TTL/push-pull output on the DRO board](images/input_push_pull_en.svg)
+
+### Tested and checked devices
+
+| Device | Output | V1 | V2 | Status |
+|---|---|---|---|---|
+| [SINO KA35 glass scale, 5 µm](https://de.aliexpress.com/item/1005008273962334.html) | TTL 5 V, Sub-D 9 | ✅ | ✅ | tested on both boards |
+| [HYMSEANN MSR5000 magnetic tape reader, 5 µm](https://de.aliexpress.com/item/1005002970111637.html) | TTL 5 V, Sub-D 9 (pin 9 = R, not used) | ✅ | ✅ | tested on both boards |
+| [Fictory rotary encoder 600 PPR](https://www.amazon.de/dp/B08H185VTT) (label: E38S6G5-600B-G24N) | NPN open collector, 5–24 V | ⚠️ | ✅ | tested on V2 (480 pulses/mm, 5 mm leadscrew); V1 only with pull-ups, from the datasheet |
+| [Cloweit ZSP3806](https://de.aliexpress.com/item/1005001779290691.html), variant "NPN collector" (code letter C) | NPN open collector | ⚠️ | ✅ | from the datasheet |
+| Cloweit ZSP3806, variant "5V DIRVE" (code letter L) | 5 V line driver, 8 wires | ✅ | ✅ | from the datasheet |
+| Cloweit ZSP3806, variants "8-24V …" (code letters E, F, T) | output swings up to the supply voltage | ❌ | ❌ | not suitable |
+
+The glass scale and the magnetic tape reader use the same Sub-D pinout as the DRO (see
+[Wiring](#wiring)) and plug straight in. For other devices check the pinout in the datasheet first.
+
+### Connecting a rotary encoder
+
+<p align="center">
+  <img src="images/rotary_encoder_600ppr.jpg" alt="Tested 600 PPR rotary encoder, type E38S6G5-600B-G24N, NPN, 5–24 V" width="35%">
+</p>
+
+Rotary encoders usually come with loose wires. The DRO socket needs a Sub-D 9 plug:
+
+| Wire (Fictory, Cloweit) | Signal | Sub-D pin |
+|---|---|---|
+| red | +5 V | 7 |
+| black | GND | 2 |
+| green | A | 6 |
+| white | B | 8 |
+| shield, if present | shield | 4 |
+| yellow (Z), with 8 wires also brown, grey, orange (A−, B−, Z−) | not used | leave unconnected, insulate the end |
+
+In the settings (hold **⚙** for 0.8 s), under "Linear Scale Resolutions", set the axis to
+**Custom…**, enter the pulses per mm and save with **SAVE RESOLUTIONS**:
+
+**pulses/mm = 4 × PPR ÷ leadscrew pitch in mm**
+
+Example from the test: 600 PPR on a leadscrew with 5 mm pitch gives 4 × 600 ÷ 5 = 480. One revolution
+then reads 5 mm. Unlike a scale on the carriage, an encoder on the leadscrew does not see the leadscrew's backlash.
+
+### Pull-ups for board V1
+
+![NPN open-collector output on the DRO board](images/input_open_collector_en.svg)
+
+An open collector only pulls the line to GND. The high level comes from a resistor to +5 V. Board V2
+already has these resistors (R1–R8). For board V1 solder one 10 kΩ resistor inside the Sub-D plug
+from pin 6 (A) and one from pin 8 (B) to pin 7 (+5 V).
+
+### RS422: A+, A−, B+, B−
+
+A− carries the same signal as A+, only inverted. An RS422 receiver evaluates the difference A+ minus
+A−. Noise that couples into the twisted pair hits both wires equally and cancels out in the
+subtraction, and so does a ground offset between encoder and display. That is why RS422 encoders
+cope with long cables, even next to motors and VFDs.
+
+The DRO board has no differential receiver. There are two ways:
+
+1. **Simple:** A+ to Sub-D pin 6, B+ to pin 8. Leave A− and B− unconnected: do not connect them
+   anywhere, **not even to GND** (that would short a driver output), and insulate the bare ends so
+   they touch nothing. A typical 5 V line driver delivers at least 2.5 V high
+   and at most 0.5 V low even under load (AM26LS31,
+   [TI datasheet](https://www.ti.com/lit/ds/symlink/am26ls31.pdf), section 5.5). That is enough for
+   the 74LVC14 thresholds. The noise immunity of RS422 is lost, so this only suits short cables that
+   are not routed next to motors or VFDs.
+2. **Proper:** a differential receiver such as the AM26C32 (four channels, 5 V,
+   [TI datasheet](https://www.ti.com/lit/ds/symlink/am26c32.pdf)) with 120 Ω between A+ and A− and
+   between B+ and B−, for example as a small adapter board between encoder and Sub-D socket.
+
+Both ways work on board V1 and V2: line driver and receiver drive the line high and low themselves,
+the V2 pull-ups do no harm. Neither way has been tested on the DRO yet.
+
+![RS422 encoder on the DRO board: simple and with a differential receiver](images/input_rs422_en.svg)
 
 ---
 
