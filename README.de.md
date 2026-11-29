@@ -248,9 +248,13 @@ versorgt mit 5 V.
 | Cloweit ZSP3806, Variante „5V DIRVE“ (Kennbuchstabe L) | Leitungstreiber 5 V, 8 Adern | ✅ | ✅ | laut Datenblatt |
 | Cloweit ZSP3806, Varianten „8-24V …“ (Kennbuchstaben E, F, T) | Ausgang bis zur Versorgungsspannung | ❌ | ❌ | nicht geeignet |
 
-Glasmaßstab und Magnetbandleser haben dieselbe Sub-D-Belegung wie die DRO (siehe
-[Verdrahtung](#verdrahtung)) und lassen sich direkt einstecken. Bei anderen Geräten vorher die
-Belegung im Datenblatt prüfen.
+Der getestete Glasmaßstab und der Magnetbandleser hatten dieselbe Sub-D-Belegung wie die DRO (siehe
+[Verdrahtung](#verdrahtung)) und ließen sich direkt einstecken.
+
+> [!WARNING]
+> **Vor jedem Anschluss die Pinbelegung prüfen**, auch bei einem Gerät, das hier aufgeführt ist. Die
+> Belegung kann je nach Hersteller und Ausführung abweichen. Liegen +5 V und GND falsch, kann das
+> den Geber oder die Platine zerstören.
 
 ### Drehgeber anschließen
 

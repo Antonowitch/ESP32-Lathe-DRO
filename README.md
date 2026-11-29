@@ -249,8 +249,13 @@ Each axis takes a scale or encoder with two square-wave signals A and B shifted 
 | Cloweit ZSP3806, variant "5V DIRVE" (code letter L) | 5 V line driver, 8 wires | ✅ | ✅ | from the datasheet |
 | Cloweit ZSP3806, variants "8-24V …" (code letters E, F, T) | output swings up to the supply voltage | ❌ | ❌ | not suitable |
 
-The glass scale and the magnetic tape reader use the same Sub-D pinout as the DRO (see
-[Wiring](#wiring)) and plug straight in. For other devices check the pinout in the datasheet first.
+The tested glass scale and magnetic tape reader had the same Sub-D pinout as the DRO (see
+[Wiring](#wiring)) and plugged straight in.
+
+> [!WARNING]
+> **Always check the pinout before connecting**, even for a device listed here. The pinout can
+> differ between manufacturers and versions. Swapping +5 V and GND can destroy the encoder or the
+> board.
 
 ### Connecting a rotary encoder
 
