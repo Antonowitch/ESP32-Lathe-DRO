@@ -102,7 +102,7 @@ Firmware version: **v1.0**
 - **Case:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) and [`case/Deckel.stl`](case/Deckel.stl)
   (also as 3MF); the lid without text is [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (also as 3MF).
   The editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d);
-  [`case/DRO_Gehaeuse_und_Deckel.f3d`](case/DRO_Gehaeuse_und_Deckel.f3d) contains only case, lid and aluminium plate (no PCB model, no CAM setup).
+  [`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d) contains only case and lid (no PCB model, no CAM setup); the text on the lid can be suppressed in the timeline.
   How the case is built and printed: [video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Aluminium plate** that holds the Sub-D connectors, 135.6 × 14.8 × 2.45 mm in the model:
   [`case/Alublech.dxf`](case/Alublech.dxf) as a 2D outline for cutting (seen from outside), plus [`Alublech.step`](case/Alublech.step) and
