@@ -100,7 +100,8 @@ Firmware-Version: **v1.0**
 - **Sub-D-9-Einbaubuchsen** für die Maßstäbe, Kabel zu den JST-XH-Buchsen auf der Platine.
 - **Gehäuse:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) und [`case/Deckel.stl`](case/Deckel.stl)
   (auch als 3MF); den Deckel ohne Schrift gibt es als [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (auch als 3MF).
-  Die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
+  Die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d);
+  [`case/DRO_Gehaeuse_und_Deckel.f3d`](case/DRO_Gehaeuse_und_Deckel.f3d) enthält nur Gehäuse, Deckel und Alublech (ohne Platinenmodell und CAM-Einrichtung).
   Wie das Gehäuse gebaut und gedruckt wird: [Video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Alublech** als Halter für die Sub-D-Buchsen, laut Modell 135,6 × 14,8 × 2,45 mm:
   [`case/Alublech.dxf`](case/Alublech.dxf) als 2D-Kontur zum Zuschneiden (Ansicht von außen), dazu [`Alublech.step`](case/Alublech.step) und
