@@ -100,7 +100,8 @@ Firmware version: **v1.0**
   I use a Mean Well GST18A05-P1J (5 V, 3 A). The PCB has a DC-005 barrel jack for 5.5 × 2.1 mm plugs; 5.5 × 2.5 mm plugs are too loose on it.
 - **Sub-D 9 (DB9) panel connectors** for the scales, cables to the JST-XH sockets on the PCB.
 - **Case:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) and [`case/Deckel.stl`](case/Deckel.stl)
-  (also as 3MF); the editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
+  (also as 3MF); the lid without text is [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (also as 3MF).
+  The editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   How the case is built and printed: [video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Aluminium plate** that holds the Sub-D connectors, 135.6 × 14.8 × 2.45 mm in the model:
   [`case/Alublech.dxf`](case/Alublech.dxf) as a 2D outline for cutting (seen from outside), plus [`Alublech.step`](case/Alublech.step) and

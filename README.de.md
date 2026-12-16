@@ -99,7 +99,8 @@ Firmware-Version: **v1.0**
   Ich verwende ein Mean Well GST18A05-P1J (5 V, 3 A). Auf der Platine sitzt eine Hohlbuchse DC-005 für Stecker 5,5 × 2,1 mm; Stecker mit 5,5 × 2,5 mm sitzen darauf zu locker.
 - **Sub-D-9-Einbaubuchsen** für die Maßstäbe, Kabel zu den JST-XH-Buchsen auf der Platine.
 - **Gehäuse:** [`case/Gehaeuse.stl`](case/Gehaeuse.stl) und [`case/Deckel.stl`](case/Deckel.stl)
-  (auch als 3MF); die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
+  (auch als 3MF); den Deckel ohne Schrift gibt es als [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (auch als 3MF).
+  Die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d).
   Wie das Gehäuse gebaut und gedruckt wird: [Video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Alublech** als Halter für die Sub-D-Buchsen, laut Modell 135,6 × 14,8 × 2,45 mm:
   [`case/Alublech.dxf`](case/Alublech.dxf) als 2D-Kontur zum Zuschneiden (Ansicht von außen), dazu [`Alublech.step`](case/Alublech.step) und
