@@ -75,7 +75,7 @@ Firmware-Version: **v1.0**
 | [`hardware/kicad/`](hardware/kicad/) | **Empfohlene Platine** – KiCad-10-Projekt und [Schaltplan als PDF](hardware/kicad/DRO_schematic.pdf) |
 | [`hardware/kicad/fabrication/`](hardware/kicad/fabrication/) | Gerber, Stückliste und Bestückungsliste für JLCPCB, [Bestellhinweise](hardware/kicad/fabrication/ORDERING.md) |
 | [`hardware/fusion-legacy/`](hardware/fusion-legacy/) | Erste Platinenversion aus Fusion – **ohne Pull-up-Widerstände und ohne Klemme für den Ein/Aus-Schalter**, siehe [README](hardware/fusion-legacy/README.md) |
-| [`case/`](case/) | Gehäuse: Fusion-Konstruktion [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (Gehäuse, Deckel, Alublech, Platinenmodell, CAM-Einrichtung), 3D-Druckdateien (STL und 3MF) und das Alublech für die Sub-D-Buchsen (DXF, STEP, STL) |
+| [`case/`](case/) | Gehäuse: Fusion-Konstruktion [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (Gehäuse, Deckel, Alublech, Platinenmodell, CAM-Einrichtung), Gehäuse und Deckel für SolidCraft [`DroGehaeuse.sc`](case/DroGehaeuse.sc), 3D-Druckdateien (STL und 3MF) und das Alublech für die Sub-D-Buchsen (DXF, STEP, STL) |
 | [`docs/diagram/`](docs/diagram/) | Systemdiagramm (Excalidraw-Quelle und SVG) |
 | [`images/`](images/) | Fotos und Ansichten |
 
@@ -102,6 +102,7 @@ Firmware-Version: **v1.0**
   (auch als 3MF); den Deckel ohne Schrift gibt es als [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (auch als 3MF).
   Die bearbeitbare Fusion-Konstruktion ist [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d);
   [`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d) enthält nur Gehäuse und Deckel (ohne Platinenmodell und CAM-Einrichtung); die Schrift auf dem Deckel lässt sich in der Zeitleiste unterdrücken.
+  Für [SolidCraft](https://github.com/tangency-labs/solidcraft) gibt es Gehäuse und Deckel als [`case/DroGehaeuse.sc`](case/DroGehaeuse.sc), mit Verlauf und Parametern ([Bild](#gehäuse-in-solidcraft-und-fusion)).
   Wie das Gehäuse gebaut und gedruckt wird: [Video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Alublech** als Halter für die Sub-D-Buchsen, laut Modell 135,6 × 14,8 × 2,45 mm:
   [`case/Alublech.dxf`](case/Alublech.dxf) als 2D-Kontur zum Zuschneiden (Ansicht von außen), dazu [`Alublech.step`](case/Alublech.step) und
@@ -143,9 +144,17 @@ Zylindern sind 2,5 mm groß und 7 mm tief.
 - **Einfach:** M3-Schrauben (z. B. M3 × 8) direkt in den Kunststoff drehen und mit etwas Kleber sichern.
 - **Besser:** M2-Gewindeeinsätze zum Einschmelzen verwenden. So lässt sich die Platine beliebig oft
   aus- und einbauen. Übliche Einsätze (3,6 mm Außendurchmesser) brauchen eine 3,2-mm-Bohrung.
-  Am besten die Bohrung gleich im CAD anpassen ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d))
-  und dabei die Zylinder von 5 auf 6 mm verstärken: Beim bloßen Aufbohren bleiben nur 0,9 mm Wand.
+  Die Zylinder haben 6 mm Durchmesser, damit bleiben 1,4 mm Wand. Die Bohrung entweder aufbohren oder
+  gleich im CAD ändern: in Fusion ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d)) das Maß `d22`,
+  in SolidCraft ([`case/DroGehaeuse.sc`](case/DroGehaeuse.sc)) den Parameter `traeger_loch_d`.
   Unter die M2-Schrauben gehören Unterlegscheiben.
+
+### Gehäuse in SolidCraft und Fusion
+
+![Das Gehäuse in SolidCraft (links) und in Fusion (rechts)](images/case_solidcraft_fusion.png)
+
+Dasselbe Gehäuse in SolidCraft (links) und in Fusion (rechts). Die SolidCraft-Datei ist ein Nachbau mit
+gleichen Maßen, enthält aber weder Platine noch Alublech oder CAM-Einrichtung.
 
 ### Die Platine kurz erklärt
 

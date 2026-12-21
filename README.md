@@ -75,7 +75,7 @@ Firmware version: **v1.0**
 | [`hardware/kicad/`](hardware/kicad/) | **Recommended PCB** – KiCad 10 project and [schematic as PDF](hardware/kicad/DRO_schematic.pdf) |
 | [`hardware/kicad/fabrication/`](hardware/kicad/fabrication/) | Gerber, BOM and pick-and-place files for JLCPCB, [ordering notes](hardware/kicad/fabrication/ORDERING.md) |
 | [`hardware/fusion-legacy/`](hardware/fusion-legacy/) | First PCB version from Fusion – **without pull-up resistors and without the on/off switch terminal**, see its [README](hardware/fusion-legacy/README.md) |
-| [`case/`](case/) | Case: Fusion design [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (housing, lid, aluminium plate, PCB model, CAM setup), 3D-print files (STL and 3MF) and the aluminium plate for the Sub-D connectors (DXF, STEP, STL) |
+| [`case/`](case/) | Case: Fusion design [`DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d) (housing, lid, aluminium plate, PCB model, CAM setup), case and lid for SolidCraft [`DroGehaeuse.sc`](case/DroGehaeuse.sc), 3D-print files (STL and 3MF) and the aluminium plate for the Sub-D connectors (DXF, STEP, STL) |
 | [`docs/diagram/`](docs/diagram/) | System diagram (Excalidraw source and SVG) |
 | [`images/`](images/) | Photos and renderings |
 
@@ -103,6 +103,7 @@ Firmware version: **v1.0**
   (also as 3MF); the lid without text is [`case/Deckel_ohne_Schrift.stl`](case/Deckel_ohne_Schrift.stl) (also as 3MF).
   The editable Fusion design is [`case/DRO_Gehaeuse.f3d`](case/DRO_Gehaeuse.f3d);
   [`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d) contains only case and lid (no PCB model, no CAM setup); the text on the lid can be suppressed in the timeline.
+  For [SolidCraft](https://github.com/tangency-labs/solidcraft), case and lid are available as [`case/DroGehaeuse.sc`](case/DroGehaeuse.sc), with history and parameters ([picture](#case-in-solidcraft-and-fusion)).
   How the case is built and printed: [video](https://www.youtube.com/watch?v=JSoUT4cyio0).
 - **Aluminium plate** that holds the Sub-D connectors, 135.6 × 14.8 × 2.45 mm in the model:
   [`case/Alublech.dxf`](case/Alublech.dxf) as a 2D outline for cutting (seen from outside), plus [`Alublech.step`](case/Alublech.step) and
@@ -143,10 +144,18 @@ wide and 7 mm deep.
 
 - **Simple:** Drive M3 screws (e.g. M3 × 8) straight into the plastic and secure them with a little glue.
 - **Better:** Use M2 heat-set threaded inserts, so you can remove and refit the PCB as often as you like.
-  Common inserts (3.6 mm outer diameter) need a 3.2 mm hole. It is best to change the hole in the CAD
-  model ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d)) and to enlarge the standoffs
-  from 5 to 6 mm: just drilling them out leaves a wall of only 0.9 mm.
+  Common inserts (3.6 mm outer diameter) need a 3.2 mm hole. The standoffs are 6 mm in diameter,
+  which leaves a 1.4 mm wall. Either drill the holes out or change them in the CAD model: dimension `d22` in
+  Fusion ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d)), parameter `traeger_loch_d` in
+  SolidCraft ([`case/DroGehaeuse.sc`](case/DroGehaeuse.sc)).
   Use washers under the M2 screws.
+
+### Case in SolidCraft and Fusion
+
+![The case in SolidCraft (left) and in Fusion (right)](images/case_solidcraft_fusion.png)
+
+The same case in SolidCraft (left) and in Fusion (right). The SolidCraft file is a rebuild with identical
+dimensions, but it contains no PCB, aluminium plate or CAM setup.
 
 ### The PCB in short
 
