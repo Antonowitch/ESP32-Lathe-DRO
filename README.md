@@ -128,12 +128,25 @@ Firmware version: **v1.0**
 | – | up to 4 | Sub-D 9 (DB9) panel connector for the scales | – |
 | – | 1 | Power supply 5 V, ≥ 2 A, 5.5 × 2.1 mm barrel plug, center positive (e.g. Mean Well GST18A05-P1J) | – |
 | – | 1 | 3D-printed case and lid ([`case/`](case/)) | – |
+| – | 8 | M3 × 8 screw for the PCB (or M2 screw with threaded insert and washer) | – |
 | – | 1 | Aluminium plate holding the Sub-D connectors, 135.6 × 14.8 × 2.45 mm ([`case/Alublech.dxf`](case/Alublech.dxf)) | – |
 
 JLCPCB assembles R, C and U1/U2 on the bottom side; you solder everything else yourself.
 Ordering at JLCPCB and upload hints: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 
 ![Case open with PCB and connectors](images/dro_case_open.jpg)
+
+### Mounting the PCB in the case
+
+The PCB (3.3 mm holes) sits on eight standoffs in the case. The holes in the standoffs are 2.5 mm
+wide and 7 mm deep.
+
+- **Simple:** Drive M3 screws (e.g. M3 × 8) straight into the plastic and secure them with a little glue.
+- **Better:** Use M2 heat-set threaded inserts, so you can remove and refit the PCB as often as you like.
+  Common inserts (3.6 mm outer diameter) need a 3.2 mm hole. It is best to change the hole in the CAD
+  model ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d)) and to enlarge the standoffs
+  from 5 to 6 mm: just drilling them out leaves a wall of only 0.9 mm.
+  Use washers under the M2 screws.
 
 ### The PCB in short
 

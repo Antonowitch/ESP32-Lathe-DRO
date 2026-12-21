@@ -127,12 +127,25 @@ Firmware-Version: **v1.0**
 | – | bis 4 | Sub-D-9-Einbaubuchse für die Maßstäbe | – |
 | – | 1 | Netzteil 5 V, ≥ 2 A, Hohlstecker 5,5 × 2,1 mm, Mitte Plus (z. B. Mean Well GST18A05-P1J) | – |
 | – | 1 | Gehäuse und Deckel aus dem 3D-Drucker ([`case/`](case/)) | – |
+| – | 8 | Schraube M3 × 8 für die Platine (oder M2-Schraube mit Gewindeeinsatz und Unterlegscheibe) | – |
 | – | 1 | Alublech als Halter für die Sub-D-Buchsen, 135,6 × 14,8 × 2,45 mm ([`case/Alublech.dxf`](case/Alublech.dxf)) | – |
 
 R, C und U1/U2 bestückt JLCPCB auf der Unterseite, alles andere lötest du selbst.
 Bestellung bei JLCPCB und Hinweise zum Upload: [ORDERING.md](hardware/kicad/fabrication/ORDERING.md).
 
 ![Gehäuse offen mit Platine und Steckern](images/dro_case_open.jpg)
+
+### Platine im Gehäuse befestigen
+
+Die Platine (Löcher 3,3 mm) liegt auf acht Abstandszylindern im Gehäuse. Die Bohrungen in den
+Zylindern sind 2,5 mm groß und 7 mm tief.
+
+- **Einfach:** M3-Schrauben (z. B. M3 × 8) direkt in den Kunststoff drehen und mit etwas Kleber sichern.
+- **Besser:** M2-Gewindeeinsätze zum Einschmelzen verwenden. So lässt sich die Platine beliebig oft
+  aus- und einbauen. Übliche Einsätze (3,6 mm Außendurchmesser) brauchen eine 3,2-mm-Bohrung.
+  Am besten die Bohrung gleich im CAD anpassen ([`case/DRO_Gehaeuse_Deckel.f3d`](case/DRO_Gehaeuse_Deckel.f3d))
+  und dabei die Zylinder von 5 auf 6 mm verstärken: Beim bloßen Aufbohren bleiben nur 0,9 mm Wand.
+  Unter die M2-Schrauben gehören Unterlegscheiben.
 
 ### Die Platine kurz erklärt
 
