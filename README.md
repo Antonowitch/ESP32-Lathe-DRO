@@ -231,6 +231,10 @@ side – most sockets have them embossed next to the solder cups.
 | J9 | +5 V, +3.3 V, GND, GND |
 | J10 | on/off switch (between barrel jack and +5 V) |
 
+Pins are listed starting with pin 1. **Note for boards made from the Gerber files up to December 2026:**
+the silkscreen labels for pins 2 and 3 of J7 are swapped. Pin 2 is GPIO 17 (TX2) and pin 3 is GPIO 5,
+even though the silkscreen shows it the other way round. The current Gerber files are corrected.
+
 ---
 
 ## What can I connect?

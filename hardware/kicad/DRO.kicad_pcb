@@ -2974,7 +2974,7 @@
 		(descr "Wie im Fusion-Board: Bohrung 1,2 mm, Pad 1,8 mm. Vorlage: Terminal Block Phoenix MKDS-1,5-3-5.08, 3 pins, pitch 5.08mm, size 15.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-3-5.08 pitch 5.08mm size 15.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J7"
-			(at 5.08 -6.32 180)
+			(at 10.16 -6.32 180)
 			(layer "F.SilkS")
 			(uuid "1c58aca2-cc86-484e-ba11-6ff7838fd131")
 			(effects
@@ -8373,7 +8373,7 @@
 		)
 	)
 	(gr_text "17"
-		(at 84.12 22.7 0)
+		(at 89.2 22.7 0)
 		(layer "F.SilkS")
 		(uuid "aec8642b-9f7a-4901-b5f2-0cb04f90a15c")
 		(effects
@@ -8385,7 +8385,7 @@
 		)
 	)
 	(gr_text "TX2"
-		(at 84.12 23.97 0)
+		(at 89.2 23.97 0)
 		(layer "F.SilkS")
 		(uuid "ba9fa4be-d1c8-4258-9480-b52ce3527339")
 		(effects
@@ -8397,7 +8397,7 @@
 		)
 	)
 	(gr_text "5"
-		(at 89.2 22.7 0)
+		(at 84.12 22.7 0)
 		(layer "F.SilkS")
 		(uuid "43de373a-66b4-4b45-bb74-bee67ede6b80")
 		(effects

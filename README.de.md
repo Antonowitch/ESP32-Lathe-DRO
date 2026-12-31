@@ -230,6 +230,10 @@ gespiegelt – bei den meisten Buchsen stehen sie neben den Lötkelchen eingepr�
 | J9 | +5 V, +3,3 V, GND, GND |
 | J10 | Ein/Aus-Schalter (zwischen Hohlbuchse und +5 V) |
 
+Die Belegung ist jeweils ab Pin 1 angegeben. **Achtung bei Platinen aus den Gerber-Dateien bis Dezember 2026:**
+Dort sind an J7 die Aufdrucke für Pin 2 und Pin 3 vertauscht. Pin 2 ist GPIO 17 (TX2), Pin 3 ist GPIO 5,
+auch wenn der Aufdruck es umgekehrt zeigt. In den aktuellen Gerber-Dateien ist das korrigiert.
+
 ---
 
 ## Was kann ich anschließen?
